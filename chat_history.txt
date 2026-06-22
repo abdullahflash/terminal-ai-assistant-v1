@@ -1,2 +1,4 @@
 you:hello
 Bot:Hii
+you:"C:\Program Files\Python314\python.exe" "c:/abdullah/python/terminal ai assistant/main.py"
+Bot:Bot:i dont understand that yet

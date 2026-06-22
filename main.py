@@ -1,6 +1,13 @@
 print("==Ai assistant==")
 
 history = []
+
+try :
+    with open("chat_history.txt","r") as file:
+        history = file.read().splitlines()
+except FileNotFoundError:
+    pass
+
 responses = {
     "hello": "Hii",
     "how are you": "I am just Python code, but I am running",
@@ -11,7 +18,9 @@ def bot_reply(user_input,bot):
         history.append(f"you:{user_input}")
         history.append(f"Bot:{bot}")
         print(f"Bot:{bot}")
-        
+        with open ("chat_history.txt","w") as file:
+            for message in history:
+                file.write(message+"\n")
             
 while True :
     user_input = input("You: ")
@@ -43,6 +52,9 @@ while True :
             for message in history:
                 file.write(message + "\n")
         print("history is saved")
+
+    elif user_input == "/stats":
+        print(f"Messages in history:{len(history)}")
 
     elif user_input.lower() in responses :
         bot = responses[user_input.lower()]
